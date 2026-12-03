@@ -13,10 +13,9 @@ Juju model. If you haven't deployed it yet, see
 
 The `host` option is the **only** configuration required for the charm to reach
 an `active`/`idle` state. Without it, the charm stays in `blocked` status with
-the message `invalid configuration: host`.
-
-All other required fields have working defaults (`port=25`, `auth_type=none`,
-`transport_security=none`, `skip_ssl_verify=false`).
+the message `invalid configuration: host`. All other connection options have
+working defaults (`port=25`, `auth_type=none`, `transport_security=none`, and
+`skip_ssl_verify=false`).
 
 Set `host` to the hostname or IP address of your outgoing SMTP relay:
 
@@ -36,13 +35,13 @@ By default, the charm configures port `25` with `transport_security=none`. Most
 production SMTP relays require an encrypted connection using either `starttls`
 or `tls`.
 
-To use STARTTLS (typically on port `587`):
+To use STARTTLS (typically on port `587`), run:
 
 ```
 juju config smtp-integrator port=587 transport_security=starttls
 ```
 
-To use implicit TLS (typically on port `465`):
+To use implicit TLS (typically on port `465`), run:
 
 ```
 juju config smtp-integrator port=465 transport_security=tls
@@ -50,7 +49,7 @@ juju config smtp-integrator port=465 transport_security=tls
 
 > **Note:** If your SMTP relay uses a self-signed certificate in a testing or
 > internal environment, you can disable certificate verification with
-> `juju config smtp-integrator skip_ssl_verify=true`. Avoid enabling this option
+> `juju config smtp-integrator skip_ssl_verify=true`. Don't enable this option
 > in production.
 
 ## Configure authentication
@@ -92,8 +91,8 @@ juju config smtp-integrator \
 
 ### Use a plain-text password
 
-If you have consumer charms that use the `smtp-legacy` integration, or you
-prefer not to manage a user secret separately, you can set `password` directly:
+If you have consumer charms that use the `smtp-legacy` relation, or you prefer
+not to manage a user secret separately, set `password` directly:
 
 ```
 juju config smtp-integrator \
@@ -108,8 +107,8 @@ precedence.
 ## Configure email sender and recipients
 
 If your consumer charms use outgoing domain or notification address settings
-provided by the relay, you can configure `domain`, `smtp_sender`, and
-`recipients` (as a comma-separated list of email addresses):
+provided by the relay, configure `domain`, `smtp_sender`, and `recipients`
+(as a comma-separated list of email addresses):
 
 ```
 juju config smtp-integrator \
@@ -121,7 +120,7 @@ juju config smtp-integrator \
 The charm validates `smtp_sender` and each entry in `recipients` as email
 addresses and enters `blocked` status if any address is invalid.
 
-## Verify the configuration
+## Inspect and reset the configuration
 
 To inspect the current configuration of the charm, run:
 
