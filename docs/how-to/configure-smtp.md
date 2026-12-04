@@ -128,7 +128,7 @@ To inspect the current configuration of the charm, run:
 juju config smtp-integrator
 ```
 
-To reset any optional setting back to its default value, use `--reset`:
+To reset any optional setting back to its default value, use `--reset`. For example:
 
 ```
 juju config smtp-integrator --reset port transport_security
